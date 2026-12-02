@@ -141,10 +141,9 @@ Key architectural facts, all taken from the code:
 
 ## Folder Structure
 
-The two uploads each contain a top-level folder. **To run the root scripts as intended, place the three `MSB-*` folders from `New folder (3)` next to `Frontend/`, `Admin/` and `Backend/` from `New folder (2)`**, as shown below.
 
 ```
-msb-energy/                          ← New folder (2)  (root package.json: "msb-energy")
+msb-energy/                          
 ├── package.json                     # Root scripts using `concurrently`
 ├── Backend/
 │   ├── server.js                    # Express app, CORS, routes, Stripe webhook
@@ -188,9 +187,9 @@ msb-energy/                          ← New folder (2)  (root package.json: "ms
 │       │   ├── Pages/               # Dashboard, Product, AddProduct, OrderList, OrderDetails, CustomerList, customerDetails, Subscription, verifyLogin
 │       │   ├── Layouts/ Loaders/ Common/
 │       └── Modal/                   # Confirm / delete / edit / visibility modals
-├── MSB-Logistic/                    ← from New folder (3)
-├── MSB-Main Web/                    ← from New folder (3)
-└── MSB-Petroleum/                   ← from New folder (3)
+├── MSB-Logistic/                    
+├── MSB-Main Web/                    
+└── MSB-Petroleum/                  
 ```
 
 ### Purpose of important files
