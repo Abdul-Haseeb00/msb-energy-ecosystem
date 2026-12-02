@@ -24,9 +24,8 @@ A multi-application web platform for **MSB Energy Pakistan**. It consists of:
 11. [Environment Variables Configuration](#environment-variables-configuration)
 12. [How to Run the Project](#how-to-run-the-project)
 13. [Application Workflow](#application-workflow)
-14. [Screenshots](#screenshots)
-15. [Future Improvements](#future-improvements)
-16. [Author / Contributors](#author--contributors)
+14. [Future Improvements](#future-improvements)
+15. [Author / Contributors](#author--contributors)
 
 ---
 
