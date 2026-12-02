@@ -4,9 +4,6 @@ A multi-application web platform for **MSB Energy Pakistan**. It consists of:
 
 - **ECON LPG**, an LPG cylinder e-commerce system made of a customer storefront, an admin dashboard and a Node.js/MongoDB REST API.
 - **Three corporate websites** (MSB Main Web, MSB Logistic, MSB Petroleum) that act as the company's public web presence for the group and its businesses.
-
-> **How this README was produced:** it was written from the source code of the two uploaded folders (`New folder (2)` and `New folder (3)`), which together form one project. Nothing was run, so anything marked *unverified* could not be confirmed from the code alone.
-
 ---
 
 ## Table of Contents
