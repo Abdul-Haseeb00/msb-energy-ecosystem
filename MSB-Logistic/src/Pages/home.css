@@ -1,0 +1,103 @@
+.hero-section {
+  max-height: 90vh;
+  height: 90vh;
+  box-sizing: border-box;
+  position: relative; /* anchor for the absolute button */
+  background: url("/PORT-truck.png") no-repeat center/cover;
+  background-attachment: fixed; /* image stays put when scrolling */
+  display: flex;
+  align-items: center;
+  padding: 80px 20px;
+}
+
+/* Optional container – keeps content width under control if you add more later */
+.hero-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Wrapper that positions the button at the bottom center */
+.scroll-indicator {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+}
+
+/* Glass effect button */
+.glass-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+  padding: 14px 32px;
+  border-radius: 50px;
+  font-size: 1.125rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.glass-button:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Arrow icon – moves down on hover */
+.arrow-icon {
+  display: inline-flex;
+  align-items: center;
+  transition: transform 0.3s ease;
+}
+
+.glass-button:hover .arrow-icon {
+  transform: translateY(4px);
+}
+
+/* ----- Responsive adjustments ----- */
+@media screen and (max-width: 1024px) {
+  .hero-section {
+    background-attachment: scroll;
+    padding: 70px 20px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .hero-section {
+    padding: 60px 20px;
+    max-height: 80vh;
+    height: 80vh;
+  }
+  .glass-button {
+    padding: 12px 28px;
+    font-size: 1rem;
+  }
+  .scroll-indicator {
+    bottom: 30px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .hero-section {
+    padding: 50px 16px;
+    max-height: 70vh;
+    height: 70vh;
+  }
+  .glass-button {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+    gap: 8px;
+  }
+  .scroll-indicator {
+    bottom: 24px;
+  }
+}

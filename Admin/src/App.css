@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap');
+
+@import "tailwindcss";
+
+/* Define theme font variables */
+@theme {
+  --font-inter: "Inter", sans-serif;
+  --font-poppins: "Poppins", sans-serif;
+  --font-roboto: "Roboto", sans-serif;
+  --font-playfair: "Playfair", serif;
+}
+
+/* ========== CRITICAL: Disable ALL smooth scroll globally ========== */
+/* This prevents any visible scroll animation when switching pages */
+html {
+  overflow-anchor: none;
+  scroll-behavior: auto !important;
+}
+
+html, body, * {
+  scroll-behavior: auto !important;
+}
+
+body {
+  font-family: var(--font-inter);
+  overflow-x: hidden;
+}
+
+/* ========== Route Page Fade-In (smooth appearance, not scroll) ========== */
+.route-page {
+  animation: pageFadeIn 0.2s ease-out;
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========== Skeleton Loading for lazy routes ========== */
+.page-skeleton {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  animation: skeletonFade 0.2s ease;
+}
+
+.skeleton-line {
+  height: 18px;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e8e8e8 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  animation: shimmer 1.4s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes skeletonFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

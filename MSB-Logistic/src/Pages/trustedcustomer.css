@@ -1,0 +1,140 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.trusted-section {
+  width: 100%;
+  font-family: "DM Sans", sans-serif;
+}
+
+.trusted-header {
+  background-color: #1b3a6b;
+  text-align: center;
+  padding: 20px 24px 22px;
+}
+
+.trusted-sub {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.75);
+  margin-bottom: 4px;
+}
+
+.trusted-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #ffffff;
+  margin: 0;
+}
+
+/* ── Ticker ── */
+.ticker-wrapper {
+  background: #f0f2f5;
+  overflow: hidden;
+  padding: 30px 0;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll 20s linear infinite;
+}
+
+.ticker-track:hover {
+  animation-play-state: paused;
+}
+
+.ticker-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+  border-right: 1px solid #d0d0d0;
+}
+
+.ticker-item:last-child {
+  border-right: none;
+}
+
+.ticker-logo {
+  height: 100px;
+  width: auto;
+  object-fit: contain;
+  filter: grayscale(100%) opacity(0.6);
+  transition: filter 0.3s ease;
+}
+
+.ticker-logo:hover {
+  filter: grayscale(0%) opacity(1);
+  cursor: pointer;
+}
+
+@keyframes ticker-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1024px) {
+  .trusted-header {
+    padding: 18px 20px 20px;
+  }
+  .trusted-title {
+    font-size: 1.2rem;
+  }
+  .ticker-logo {
+    height: 80px;
+  }
+}
+
+@media (max-width: 768px) {
+  .trusted-header {
+    padding: 16px 16px 18px;
+  }
+  .trusted-sub {
+    font-size: 0.7rem;
+  }
+  .trusted-title {
+    font-size: 1.1rem;
+    letter-spacing: 0.08em;
+  }
+  .ticker-wrapper {
+    padding: 20px 0;
+  }
+  .ticker-logo {
+    height: 60px;
+  }
+  .ticker-item {
+    padding: 0 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .trusted-header {
+    padding: 14px 12px 16px;
+  }
+  .trusted-sub {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+  }
+  .trusted-title {
+    font-size: 1rem;
+    letter-spacing: 0.06em;
+  }
+  .ticker-logo {
+    height: 48px;
+  }
+  .ticker-item {
+    padding: 0 8px;
+  }
+}

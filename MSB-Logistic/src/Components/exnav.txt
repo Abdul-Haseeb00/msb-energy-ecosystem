@@ -1,0 +1,346 @@
+// import React, { useEffect, useState, useCallback, useRef } from "react";
+// import { Link, useLocation, useNavigate } from "react-router-dom";
+// import Logisticlogo from "../assets/Logistic logo.png";
+
+// // Define the sections we want to watch
+// const SECTIONS = [
+//   { label: "Home", id: "home" },
+//   { label: "About Us", id: "about-us" },
+//   { label: "Service", id: "service" },
+//   { label: "Works", id: "works" },
+//   { label: "Contact", id: "contact" }, // includes the Contact button as well
+// ];
+
+// const Navbar = () => {
+//   const location = useLocation();
+//   const navigate = useNavigate();
+
+//   // Active section tracked via IntersectionObserver
+//   const [activeSection, setActiveSection] = useState("home");
+//   const observerRef = useRef(null);
+
+//   // Callback for the IntersectionObserver
+//   const handleIntersect = useCallback((entries) => {
+//     entries.forEach((entry) => {
+//       if (entry.isIntersecting) {
+//         // Update the active section to the id of the intersecting element
+//         const id = entry.target.id;
+//         if (id) setActiveSection(id);
+//       }
+//     });
+//   }, []);
+
+//   // Set up the observer on mount
+//   useEffect(() => {
+//     // Clean up previous observer if any
+//     if (observerRef.current) observerRef.current.disconnect();
+
+//     observerRef.current = new IntersectionObserver(handleIntersect, {
+//       root: null,
+//       rootMargin: "0px 0px -60% 0px", // triggers when the section is 60% from the top (adjust as needed)
+//       threshold: 0,
+//     });
+
+//     // Observe all section elements
+//     SECTIONS.forEach(({ id }) => {
+//       const el = document.getElementById(id);
+//       if (el) observerRef.current.observe(el);
+//     });
+
+//     return () => {
+//       if (observerRef.current) observerRef.current.disconnect();
+//     };
+//   }, [handleIntersect]);
+
+//   // Update active section when the URL hash changes (e.g. from a direct link or back/forward)
+//   useEffect(() => {
+//     const hash = location.hash.replace("#", "");
+//     if (hash) {
+//       // Decode in case someone manually types encoded characters
+//       const decoded = decodeURIComponent(hash);
+//       // If it matches one of our known ids, set it
+//       if (SECTIONS.some((s) => s.id === decoded)) {
+//         setActiveSection(decoded);
+//       }
+//     }
+//   }, [location.hash]);
+
+//   // Smooth scroll to a section and update the URL hash
+//   const scrollToSection = (id) => {
+//     const el = document.getElementById(id);
+//     if (el) {
+//       // Smooth scroll
+//       el.scrollIntoView({ behavior: "smooth", block: "start" });
+//     }
+//     // Update the URL without a page reload
+//     navigate(`/#${id}`, { replace: true });
+//   };
+
+//   return (
+//     <nav className="bg-white border-b border-gray-100 sticky top-0 z-50 shadow-sm">
+//       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+//         <div className="flex items-center h-16 md:h-20 gap-4">
+//           {/* Logo – always goes to home */}
+//           <div style={{ marginLeft: "1.5rem" }} className="flex-shrink-0">
+//             <Link to="/">
+//               <img
+//                 src={Logisticlogo}
+//                 alt="MSB Logistics"
+//                 className="h-10 md:h-12 w-auto object-contain transition-transform duration-200 hover:scale-105"
+//               />
+//             </Link>
+//           </div>
+
+//           {/* Navigation Links */}
+//           <div className="hidden md:flex items-center gap-8 lg:gap-12 flex-1 justify-center">
+//             {SECTIONS.filter((s) => s.id !== "contact").map(({ label, id }) => (
+//               <button
+//                 key={id}
+//                 onClick={() => scrollToSection(id)}
+//                 className={`relative py-2 text-[15px] tracking-wide transition-all duration-200 whitespace-nowrap bg-transparent border-none cursor-pointer font-[inherit] ${
+//                   activeSection === id
+//                     ? "text-[#0f1f3d] font-semibold"
+//                     : "text-gray-600 hover:text-[#0f1f3d] font-medium"
+//                 }`}
+//               >
+//                 {label}
+//                 <span
+//                   className={`absolute bottom-0 left-0 h-[2px] bg-[#0f1f3d] transition-all duration-300 rounded-full ${
+//                     activeSection === id ? "w-full" : "w-0"
+//                   }`}
+//                 />
+//               </button>
+//             ))}
+//           </div>
+
+//           {/* Contact Button */}
+//           <div style={{ marginRight: "1.5rem" }}>
+//             <button
+//               onClick={() => scrollToSection("contact")}
+//               className={`!px-5 !py-2 rounded-lg text-sm font-semibold tracking-wide transition-all duration-200 shadow-sm whitespace-nowrap border-none cursor-pointer ${
+//                 activeSection === "contact"
+//                   ? "bg-[#0f1f3d] text-white ring-2 ring-blue-100"
+//                   : "bg-[#00488C] hover:bg-[#0f1f3d] text-white hover:shadow-md"
+//               }`}
+//             >
+//               Contact Us
+//             </button>
+//           </div>
+//         </div>
+//       </div>
+//     </nav>
+//   );
+// };
+
+// export default Navbar;
+
+// 2nd Navbar Code That Properly Worked
+
+// import React, { useEffect, useState, useCallback, useRef } from "react";
+// import { Link, useLocation } from "react-router-dom";
+// import Logisticlogo from "../assets/Logistic logo.png";
+
+// // Our sections – the id must match both the DOM element and the route path suffix
+// const SECTIONS = [
+//   { label: "Home", id: "home", path: "/" },
+//   { label: "About Us", id: "about-us", path: "/about-us" },
+//   { label: "Service", id: "service", path: "/service" },
+//   { label: "Works", id: "works", path: "/works" },
+//   { label: "Contact", id: "contact", path: "/contact" },
+// ];
+
+// const Navbar = () => {
+//   const location = useLocation();
+//   const [activeSection, setActiveSection] = useState("home");
+//   const observerRef = useRef(null);
+
+//   // ----- Initialize active section from the current route path -----
+//   useEffect(() => {
+//     const currentPath = location.pathname;
+//     const found = SECTIONS.find((section) => section.path === currentPath);
+//     if (found) {
+//       setActiveSection(found.id);
+//     } else {
+//       // For /learn-more or other pages, we don't highlight anything specific
+//       setActiveSection("");
+//     }
+//   }, [location.pathname]);
+
+//   // ----- Intersection Observer for scroll‑spy -----
+//   const handleIntersect = useCallback((entries) => {
+//     entries.forEach((entry) => {
+//       if (entry.isIntersecting) {
+//         const id = entry.target.id;
+//         if (id) setActiveSection(id);
+//       }
+//     });
+//   }, []);
+
+//   useEffect(() => {
+//     // Only observe if we are on the home page (where sections exist)
+//     const isHomePage =
+//       location.pathname === "/" ||
+//       SECTIONS.some((s) => s.path === location.pathname);
+
+//     if (!isHomePage) {
+//       // Disconnect any existing observer
+//       if (observerRef.current) observerRef.current.disconnect();
+//       return;
+//     }
+
+//     // Clean up previous observer
+//     if (observerRef.current) observerRef.current.disconnect();
+
+//     observerRef.current = new IntersectionObserver(handleIntersect, {
+//       root: null,
+//       rootMargin: "0px 0px -60% 0px", // tweak this to change activation point
+//       threshold: 0,
+//     });
+
+//     // Observe all section elements on the page
+//     SECTIONS.forEach(({ id }) => {
+//       const el = document.getElementById(id);
+//       if (el) observerRef.current.observe(el);
+//     });
+
+//     return () => {
+//       if (observerRef.current) observerRef.current.disconnect();
+//     };
+//   }, [location.pathname, handleIntersect]);
+
+//   return (
+//     <nav className="bg-white border-b border-gray-100 sticky top-0 z-50 shadow-sm">
+//       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+//         <div className="flex items-center h-10 md:h-20 gap-4">
+//           {/* Logo */}
+//           <div style={{ marginLeft: "1.5rem" }} className="flex-shrink-0">
+//             <Link to="/">
+//               <img
+//                 src={Logisticlogo}
+//                 alt="MSB Logistics"
+//                 className="h-10 md:h-12 w-auto object-contain transition-transform duration-200 hover:scale-105"
+//               />
+//             </Link>
+//           </div>
+
+//           {/* Nav Links (exclude Contact from the centre list) */}
+//           <div className="hidden md:flex items-center gap-8 lg:gap-12 flex-1 justify-center">
+//             {SECTIONS.filter((s) => s.id !== "contact").map(
+//               ({ label, id, path }) => (
+//                 <Link
+//                   key={id}
+//                   to={path}
+//                   className={`relative py-2 text-[15px] tracking-wide transition-all duration-200 whitespace-nowrap ${
+//                     activeSection === id
+//                       ? "text-[#0f1f3d] font-semibold"
+//                       : "text-gray-600 hover:text-[#0f1f3d] font-medium"
+//                   }`}
+//                 >
+//                   {label}
+//                   <span
+//                     className={`absolute bottom-0 left-0 h-[2px] bg-[#0f1f3d] transition-all duration-300 rounded-full ${
+//                       activeSection === id ? "w-full" : "w-0"
+//                     }`}
+//                   />
+//                 </Link>
+//               ),
+//             )}
+//           </div>
+
+//           {/* Contact Button */}
+//           <div style={{ marginRight: "1.5rem" }}>
+//             <Link
+//               to="/contact"
+//               className={`!px-5 !py-2 rounded-lg text-sm font-semibold tracking-wide transition-all duration-200 shadow-sm whitespace-nowrap ${
+//                 activeSection === "contact"
+//                   ? "bg-[#0f1f3d] text-white ring-2 ring-blue-100"
+//                   : "bg-[#00488C] hover:bg-[#0f1f3d] text-white hover:shadow-md"
+//               }`}
+//             >
+//               Contact Us
+//             </Link>
+//           </div>
+//         </div>
+//       </div>
+//     </nav>
+//   );
+// };
+
+// export default Navbar;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// import React from "react";
+// import { BrowserRouter, Routes, Route } from "react-router-dom";
+// import { HelmetProvider } from "react-helmet-async";
+// import { ActiveSectionProvider } from "./context/ActiveSectionContext";
+// import SeoHelmet from "./components/SeoHelmet";
+// import Navbar from "./Components/navbar";
+// import Footer from "./Components/footer";
+// import Home from "./Home";
+// import About from "./about";
+// import Services from "./Services";
+// import RecentWork from "./recentWork";
+// import TrustedCustomers from "./trustedcustomer";
+// import WhyChoose from "./whyChoose";
+// import ContactUs from "./contactus";
+// import LearnMore from "./LearnMore";
+// import { useScrollToHash } from "./useScrollToHash";
+
+// // All home page sections
+// function HomePage() {
+//   useScrollToHash(); // activates smooth scrolling when hash changes
+
+//   return (
+//     <>
+//       <div id="home">
+//         <Home />
+//       </div>
+//       <div id="about-us">
+//         <About />
+//       </div>
+//       <div id="service">
+//         <Services />
+//       </div>
+//       <div id="works">
+//         <RecentWork />
+//       </div>
+//       <div id="contact">
+//         <ContactUs />
+//       </div>
+//     </>
+//   );
+// }
+
+// function App() {
+//   return (
+//     <HelmetProvider>
+//       <ActiveSectionProvider>
+//         <BrowserRouter>
+//           <SeoHelmet />
+//           <Navbar />
+//           <Routes>
+//             <Route path="/" element={<HomePage />} />
+//             <Route path="/learn-more" element={<LearnMore />} />
+//           </Routes>
+//           <Footer />
+//         </BrowserRouter>
+//       </ActiveSectionProvider>
+//     </HelmetProvider>
+//   );
+// }
+
+// export default App;

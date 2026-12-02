@@ -1,0 +1,22 @@
+{
+  "name": "msb-energy",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+   "main":"cd frontend && npm run dev",
+   "admin":"cd Admin && npm run dev",
+   "backend":"cd backend && node server.js",
+   "logistic":"cd MSB-Logistic && npm run dev",
+   "petroleum":"cd MSB-Petrolium && npm run dev",
+   "main_web":"cd MSB-Main-Web && npm run dev",
+   "dev": "concurrently \"npm run main\" \"npm run admin\" \"npm run backend\" \"npm run logistic\" \"npm run petroleum\" \"npm run main_web\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

@@ -1,0 +1,88 @@
+/* subPages.css */
+.sub-page {
+  max-width: 860px;
+  margin: 2rem auto;
+  padding: 2.5rem 2rem;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+  border-left: 6px solid #1a4b8c; /* primary accent */
+}
+
+.sub-page__title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #1a2b3c;
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+}
+
+.sub-page__intro {
+  font-size: 1.15rem;
+  line-height: 1.7;
+  color: #334e68;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #e6edf5;
+}
+
+.sub-page__details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+
+.detail-block {
+  flex: 1 1 250px;
+  padding: 1rem;
+  background: #f7faff;
+  border-radius: 12px;
+}
+
+.detail-block h3 {
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #1a4b8c;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.detail-block p,
+.detail-block ul {
+  font-size: 0.98rem;
+  color: #2d4059;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.detail-block ul {
+  padding-left: 1.2rem;
+  list-style-type: disc;
+}
+
+.detail-block li {
+  margin-bottom: 0.35rem;
+}
+
+@media (max-width: 600px) {
+  .sub-page {
+    padding: 1.8rem 1.2rem;
+    margin: 1.5rem 1rem;
+  }
+  .sub-page__details {
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
+
+.rw-expanded-content .sub-page {
+  max-width: 100% !important;
+  margin: 0;
+  padding: 0;
+  box-shadow: none;
+  border-radius: 0;
+  border-left: none;
+}
